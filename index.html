@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đào Gia Hân | Tâm Lý Học &amp; Hành Trình Số</title>
+    <!-- Google Fonts hỗ trợ tốt tiếng Việt: Lora (ấm áp, gợi chất đọc truyện) & Plus Jakarta Sans (rõ nét, hiện đại) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           TWILIGHT GARDEN, IVY TEAL & CANDLELIGHT AMBER THEME - ĐÀO GIA HÂN
+           Phối hài hòa theo ánh đèn dây vàng ấm, nền trời tối xanh than, giàn lá
+           thường xuân xanh rêu, áo đen kính cận và ly trà cam trong ảnh chân dung
+           cùng đặc thù ngành Tâm lý học (VNU-USSH).
+           ========================================================================== */
+        :root {
+            --bg-night: #0E171D;
+            --bg-slate: #14222A;
+            --bg-garden: #1A2C2A;
+            --surface-card: rgba(24, 37, 45, 0.92);
+            --surface-modal: #1A2831;
+
+            --text-cream: #F6F1E7;
+            --text-muted: #CBC7BE;
+
+            --accent-amber: #EBB96E;
+            --accent-amber-deep: #C99142;
+            --accent-teal: #83C2B2;
+            --accent-coral: #EB9885;
+            --border-amber: rgba(235, 185, 110, 0.24);
+            --border-teal: rgba(131, 194, 182, 0.24);
+
+            --shadow-float: 0 20px 44px rgba(4, 10, 14, 0.48);
+            --shadow-hover: 0 26px 52px rgba(235, 185, 110, 0.14);
+
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(235, 185, 110, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 16%, rgba(131, 194, 182, 0.13), transparent 38%),
+                radial-gradient(circle at 82% 84%, rgba(235, 152, 133, 0.10), transparent 38%),
+                linear-gradient(150deg, var(--bg-night) 0%, var(--bg-slate) 54%, var(--bg-garden) 100%);
+            background-attachment: fixed;
+            color: var(--text-cream);
+            line-height: 1.78;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(105px);
+            z-index: -2;
+            pointer-events: none;
+        }
+        body::before {
+            width: 480px;
+            height: 480px;
+            background: rgba(235, 185, 110, 0.14);
+            top: -14%;
+            left: -8%;
+        }
+        body::after {
+            width: 460px;
+            height: 460px;
+            background: rgba(131, 194, 182, 0.12);
+            bottom: -14%;
+            right: -6%;
+        }
+
+        /* HỌA TIẾT DECOR THEO ẢNH SÂN VƯỜN ĐÊM, NGÀNH TÂM LÝ HỌC & SỞ THÍCH */
+        .twilight-decor {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.25;
+        }
+        .decor-lights {
+            top: 8.5%;
+            left: 1.2%;
+            width: 126px;
+            transform-origin: top center;
+            animation: gentleSway 12s ease-in-out infinite alternate;
+        }
+        .decor-mind {
+            top: 13%;
+            right: 2.2%;
+            width: 96px;
+            opacity: 0.26;
+            animation: gentleFloat 14s ease-in-out infinite alternate;
+        }
+        .decor-book {
+            top: 46%;
+            left: 1.8%;
+            width: 94px;
+            opacity: 0.24;
+            animation: gentleFloat 13s ease-in-out infinite alternate-reverse;
+        }
+        .decor-gamepad {
+            top: 52%;
+            right: 2.2%;
+            width: 92px;
+            opacity: 0.23;
+            animation: gentleSway 11s ease-in-out infinite alternate-reverse;
+        }
+        .decor-paw {
+            bottom: 7.5%;
+            left: 2.4%;
+            width: 78px;
+            opacity: 0.24;
+            animation: gentleSway 15s ease-in-out infinite alternate;
+        }
+        .decor-travel {
+            bottom: 6.5%;
+            right: 2.2%;
+            width: 108px;
+            opacity: 0.25;
+            animation: gentleFloat 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes gentleSway {
+            0% { transform: rotate(-3.5deg) translateY(0); }
+            100% { transform: rotate(3.5deg) translateY(-7px); }
+        }
+        @keyframes gentleFloat {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-10px) translateX(5px); }
+        }
+
+        /* NAVBAR TỐI GIẢN */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(14, 23, 29, 0.88);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-amber);
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .nav-links a {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 16px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-amber), var(--accent-teal));
+            transform: translateX(-50%);
+            transition: width 0.28s ease;
+            border-radius: 2px;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-amber);
+            transform: translateY(-2px);
+        }
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 58px 20px 68px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 56px;
+            min-height: 68vh;
+            padding-bottom: 48px;
+        }
+
+        .hero-visual {
+            flex: 0.96;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .avatar-stage {
+            position: relative;
+            width: 374px;
+            height: 374px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            inset: -14px;
+            border: 1.5px dashed rgba(235, 185, 110, 0.72);
+            border-radius: 50%;
+            z-index: 1;
+            animation: spinRing 42s linear infinite;
+        }
+        .outer-ring {
+            position: absolute;
+            inset: -26px;
+            border: 1px solid rgba(131, 194, 182, 0.28);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .avatar-blob {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            box-shadow: 0 22px 48px rgba(4, 10, 14, 0.62), 0 0 0 1px rgba(235, 185, 110, 0.22);
+            animation: morph 10s ease-in-out infinite;
+            border-radius: 54% 46% 45% 55% / 48% 52% 48% 52%;
+            border: 5px solid rgba(246, 241, 231, 0.90);
+            background: #17232B;
+        }
+        .avatar-blob img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 54%;
+            transform: scale(1.26);
+            transform-origin: 62% 52%;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .avatar-stage:hover .avatar-blob img {
+            transform: scale(1.31);
+        }
+        @keyframes morph {
+            0% { border-radius: 54% 46% 45% 55% / 48% 52% 48% 52%; }
+            50% { border-radius: 45% 55% 54% 46% / 53% 47% 53% 47%; }
+            100% { border-radius: 54% 46% 45% 55% / 48% 52% 48% 52%; }
+        }
+
+        .hero-text { flex: 1.24; }
+        .hero-text .subtitle {
+            font-size: 12.2px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .hero-text h1 {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 48px;
+            color: var(--text-cream);
+            line-height: 1.15;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .meta-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 18px;
+            font-size: 12.6px;
+            font-weight: 600;
+            color: var(--accent-amber);
+        }
+        .meta-line span {
+            background: rgba(235, 185, 110, 0.10);
+            border: 1px solid rgba(235, 185, 110, 0.30);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .hero-text p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            text-align: justify;
+            font-weight: 400;
+            line-height: 1.82;
+        }
+
+        .hobbies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 22px 0 0;
+        }
+        .hobby-tag {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-cream);
+            padding: 8px 16px;
+            border-radius: 22px;
+            font-size: 12.8px;
+            font-weight: 600;
+            border: 1px solid var(--border-teal);
+            transition: var(--transition);
+        }
+        .hobby-tag:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-amber);
+            background: rgba(235, 185, 110, 0.12);
+            color: var(--accent-amber);
+        }
+
+        /* BANNER ĐỊNH HƯỚNG */
+        .achievement-banner {
+            background: linear-gradient(132deg, rgba(24, 38, 46, 0.94) 0%, rgba(22, 36, 38, 0.96) 56%, rgba(36, 35, 38, 0.94) 100%);
+            border-radius: 26px;
+            padding: 36px 48px;
+            margin-bottom: 78px;
+            box-shadow: var(--shadow-float);
+            border: 1px solid var(--border-amber);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            position: relative;
+        }
+        .achieve-text h3 {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 28px;
+            color: var(--accent-amber);
+            margin-bottom: 10px;
+            font-style: italic;
+            font-weight: 600;
+        }
+        .achieve-text p {
+            color: var(--text-muted);
+            font-size: 14.7px;
+            max-width: 590px;
+            text-align: justify;
+            line-height: 1.78;
+            margin-bottom: 8px;
+        }
+        .achieve-text p:last-child { margin-bottom: 0; }
+        .achieve-badges {
+            display: flex;
+            gap: 18px;
+            flex-shrink: 0;
+        }
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(14, 23, 29, 0.78);
+            width: 138px;
+            height: 138px;
+            border-radius: 50%;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            border: 1.5px solid var(--accent-teal);
+            text-align: center;
+            padding: 14px;
+            position: relative;
+        }
+        .badge:nth-child(2) {
+            border-color: var(--accent-amber);
+        }
+        .badge::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px dashed rgba(131, 194, 182, 0.38);
+            pointer-events: none;
+        }
+        .badge:nth-child(2)::before {
+            border-color: rgba(235, 185, 110, 0.42);
+        }
+        .badge svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-teal);
+            margin-bottom: 6px;
+        }
+        .badge:nth-child(2) svg {
+            color: var(--accent-amber);
+        }
+        .badge span {
+            font-size: 11.4px;
+            font-weight: 700;
+            color: var(--text-cream);
+            line-height: 1.35;
+        }
+
+        /* BỐ CỤC DỰ ÁN - LƯỚI SO LE 2 CỘT */
+        .section-title {
+            text-align: center;
+            margin-bottom: 56px;
+            margin-top: 32px;
+        }
+        .section-title h2 {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 38px;
+            color: var(--text-cream);
+            font-weight: 700;
+        }
+        .section-title p {
+            font-size: 12.2px;
+            color: var(--accent-amber);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 36px;
+        }
+        .project-card:nth-child(even) {
+            transform: translateY(48px);
+        }
+
+        .project-card {
+            background: var(--surface-card);
+            padding: 36px 34px;
+            border-radius: 26px;
+            box-shadow: var(--shadow-float);
+            transition: var(--transition);
+            border: 1px solid var(--border-teal);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-teal), var(--accent-amber), var(--accent-coral));
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .project-card:hover, .project-card:focus-visible {
+            transform: translateY(-9px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--border-amber);
+            outline: none;
+        }
+        .project-card:nth-child(even):hover, .project-card:nth-child(even):focus-visible {
+            transform: translateY(39px);
+        }
+        .project-card:hover::before, .project-card:focus-visible::before {
+            opacity: 1;
+        }
+
+        .proj-week {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 16.5px;
+            font-style: italic;
+            color: var(--accent-coral);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .proj-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-cream);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .proj-desc {
+            font-size: 14.2px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-align: justify;
+            line-height: 1.72;
+        }
+        .proj-read {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .project-card:hover .proj-read {
+            gap: 11px;
+            color: var(--accent-amber);
+        }
+
+        /* KHO LƯU TRỮ */
+        .library-section {
+            margin-top: 126px;
+            margin-bottom: 62px;
+        }
+        .library-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+        .file-pill {
+            background: var(--surface-card);
+            border: 1px solid var(--border-amber);
+            padding: 14px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-cream);
+            font-weight: 600;
+            font-size: 13.8px;
+            box-shadow: 0 10px 22px rgba(4, 10, 14, 0.34);
+            transition: var(--transition);
+        }
+        .file-pill:hover {
+            background: rgba(235, 185, 110, 0.14);
+            border-color: var(--accent-amber);
+            transform: translateY(-3px);
+            color: var(--accent-amber);
+            box-shadow: var(--shadow-hover);
+        }
+        .file-pill svg {
+            color: var(--accent-teal);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .file-pill:hover svg {
+            color: var(--accent-amber);
+        }
+
+        /* LỜI KẾT */
+        .conclusion {
+            background: var(--surface-card);
+            border-radius: 34px;
+            padding: 56px 52px;
+            margin-top: 76px;
+            text-align: center;
+            box-shadow: var(--shadow-float);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-amber);
+        }
+        .conclusion::before {
+            content: '“';
+            position: absolute;
+            top: 8px;
+            left: 36px;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 118px;
+            color: rgba(235, 185, 110, 0.18);
+            line-height: 1;
+        }
+        .conclusion h3 {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 32px;
+            color: var(--accent-amber);
+            margin-bottom: 22px;
+            font-style: italic;
+            font-weight: 700;
+        }
+        .conclusion p {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 810px;
+            margin: 0 auto 14px auto;
+            text-align: justify;
+            line-height: 1.82;
+        }
+        .conclusion .sign-name {
+            margin-top: 26px;
+            text-align: center;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 24px;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--accent-teal);
+        }
+
+        .site-footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 12.6px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ANIMATION TRỒI LÊN */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: opacity 0.78s ease, transform 0.78s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MODAL CHI TIẾT */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(6, 12, 16, 0.76);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 16px;
+        }
+        .modal-content {
+            background: var(--surface-modal);
+            margin: 4% auto;
+            padding: 46px 48px;
+            border-radius: 28px;
+            width: 100%;
+            max-width: 740px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.56);
+            position: relative;
+            animation: slideUp 0.36s ease-out;
+            max-height: 86vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-amber);
+        }
+        @keyframes slideUp {
+            from { transform: translateY(36px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 22px;
+            top: 22px;
+            width: 38px;
+            height: 38px;
+            background: rgba(131, 194, 182, 0.14);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            color: var(--accent-teal);
+            cursor: pointer;
+            border: 1px solid rgba(131, 194, 182, 0.34);
+            transition: var(--transition);
+        }
+        .close-btn:hover {
+            background: var(--accent-amber);
+            border-color: var(--accent-amber);
+            color: #101B22;
+            transform: rotate(90deg);
+        }
+
+        .modal-sub {
+            font-size: 11.8px;
+            color: var(--accent-coral);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 8px;
+        }
+        .modal-title {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 28px;
+            color: var(--text-cream);
+            margin-bottom: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+            padding-right: 40px;
+        }
+        .modal-context {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed rgba(235, 185, 110, 0.36);
+            font-weight: 500;
+        }
+
+        .log-section { margin-bottom: 22px; }
+        .log-section h4 {
+            font-size: 15px;
+            color: var(--accent-amber);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .log-list { list-style: none; }
+        .log-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 11px;
+            font-size: 14.2px;
+            color: var(--text-cream);
+            line-height: 1.72;
+            text-align: justify;
+        }
+        .log-list li::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 10px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-teal);
+        }
+
+        .modal-pdf-wrap {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px dashed rgba(235, 185, 110, 0.28);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .modal-file-tag {
+            font-size: 12.6px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .modal-pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-amber);
+            color: #101B22;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .modal-pdf-btn:hover {
+            background: var(--accent-teal);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .nav-links { gap: 20px; }
+            .nav-links a { font-size: 15px; }
+            .container { padding: 38px 18px 54px; }
+            .hero { flex-direction: column; text-align: center; gap: 38px; min-height: auto; }
+            .avatar-stage { width: min(310px, 80vw); height: min(310px, 80vw); }
+            .hero-text h1 { font-size: 36px; }
+            .hero-text p { text-align: left; }
+            .meta-line, .hobbies { justify-content: center; }
+            .achievement-banner { flex-direction: column; gap: 24px; text-align: center; padding: 28px 22px; }
+            .achieve-text p { text-align: center; }
+            .achieve-badges { flex-wrap: wrap; justify-content: center; }
+            .project-grid { grid-template-columns: 1fr; gap: 24px; }
+            .project-card { padding: 28px 22px; }
+            .project-card:nth-child(even), .project-card:nth-child(even):hover { transform: translateY(0); }
+            .library-section { margin-top: 84px; }
+            .conclusion { padding: 42px 22px; }
+            .conclusion::before { left: 16px; font-size: 84px; }
+            .modal-content { padding: 32px 20px; margin: 8% auto; }
+            .twilight-decor { opacity: 0.13; transform: scale(0.72); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DECOR NÉT MẢNH: ĐÈN DÂY CAFÉ ĐÊM, TRĂNG SÓNG NÃO (TÂM LÝ HỌC), SÁCH TRUYỆN, GAMEPAD, DẤU CHÂN THÚ & MÁY BAY -->
+    <svg class="twilight-decor decor-lights" viewBox="0 0 140 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 16Q70 46 136 14" stroke="#83C2B2" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="28" y1="25" x2="28" y2="38" stroke="#EBB96E" stroke-width="1.3"/>
+        <circle cx="28" cy="44" r="6" fill="rgba(235,185,110,0.34)" stroke="#EBB96E" stroke-width="1.5"/>
+        <line x1="68" y1="31" x2="68" y2="48" stroke="#EBB96E" stroke-width="1.3"/>
+        <rect x="61" y="48" width="14" height="20" rx="5" fill="rgba(235,152,133,0.22)" stroke="#EB9885" stroke-width="1.5"/>
+        <line x1="108" y1="25" x2="108" y2="37" stroke="#EBB96E" stroke-width="1.3"/>
+        <circle cx="108" cy="43" r="5.5" fill="rgba(235,185,110,0.34)" stroke="#EBB96E" stroke-width="1.5"/>
+        <circle cx="48" cy="70" r="2.2" fill="#EBB96E"/>
+        <circle cx="92" cy="76" r="1.8" fill="#83C2B2"/>
+    </svg>
+
+    <svg class="twilight-decor decor-mind" viewBox="0 0 100 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M58 18A26 26 0 1 0 76 62A21 21 0 1 1 58 18Z" stroke="#EBB96E" stroke-width="1.7" fill="rgba(235,185,110,0.12)" stroke-linejoin="round"/>
+        <path d="M10 78C22 68 34 86 46 76C58 66 70 84 86 74" stroke="#83C2B2" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="72" cy="24" r="2.6" fill="#EB9885"/>
+        <path d="M84 32L86 37L91 39L86 41L84 46L82 41L77 39L82 37L84 32Z" fill="#EBB96E"/>
+    </svg>
+
+    <svg class="twilight-decor decor-book" viewBox="0 0 112 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M56 68C44 59 24 58 12 63V24C24 19 44 20 56 29C68 20 88 19 100 24V63C88 58 68 59 56 68Z" stroke="#83C2B2" stroke-width="1.7" fill="rgba(131,194,182,0.08)" stroke-linejoin="round"/>
+        <line x1="56" y1="29" x2="56" y2="68" stroke="#EBB96E" stroke-width="1.5"/>
+        <path d="M22 36H44M22 46H42M68 36H90M68 46H88" stroke="#F6F1E7" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+        <path d="M74 20V40L79 36L84 40V20" fill="rgba(235,152,133,0.45)" stroke="#EB9885" stroke-width="1.1"/>
+    </svg>
+
+    <svg class="twilight-decor decor-gamepad" viewBox="0 0 104 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 20H74C85 20 93 30 91 45C90 54 83 59 77 56L66 47H38L27 56C21 59 14 54 13 45C11 30 19 20 30 20Z" stroke="#83C2B2" stroke-width="1.7" fill="rgba(131,194,182,0.08)" stroke-linejoin="round"/>
+        <path d="M28 34H40M34 28V40" stroke="#EBB96E" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="69" cy="30" r="2.6" fill="#EB9885"/>
+        <circle cx="76" cy="36" r="2.6" fill="#EBB96E"/>
+        <circle cx="69" cy="41" r="2.6" fill="#83C2B2"/>
+    </svg>
+
+    <svg class="twilight-decor decor-paw" viewBox="0 0 84 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="42" cy="52" rx="16" ry="13" stroke="#EBB96E" stroke-width="1.7" fill="rgba(235,185,110,0.12)"/>
+        <ellipse cx="22" cy="35" rx="6" ry="8" transform="rotate(-22 22 35)" stroke="#EB9885" stroke-width="1.6"/>
+        <ellipse cx="35" cy="24" rx="6" ry="8" transform="rotate(-6 35 24)" stroke="#83C2B2" stroke-width="1.6"/>
+        <ellipse cx="49" cy="24" rx="6" ry="8" transform="rotate(6 49 24)" stroke="#83C2B2" stroke-width="1.6"/>
+        <ellipse cx="62" cy="35" rx="6" ry="8" transform="rotate(22 62 35)" stroke="#EB9885" stroke-width="1.6"/>
+    </svg>
+
+    <svg class="twilight-decor decor-travel" viewBox="0 0 116 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 50L100 18L70 72L50 54L12 50Z" stroke="#EBB96E" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M100 18L50 54L46 70L60 59" stroke="#83C2B2" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M8 66C18 72 30 68 38 61" stroke="#EB9885" stroke-width="1.3" stroke-dasharray="4 4" stroke-linecap="round"/>
+    </svg>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Giới Thiệu</a></li>
+            <li><a href="#journey">Hành Trình</a></li>
+            <li><a href="#library">Lưu Trữ</a></li>
+            <li><a href="#conclusion">Lời Kết</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero fade-up">
+            <div class="hero-visual">
+                <div class="avatar-stage">
+                    <div class="outer-ring" aria-hidden="true"></div>
+                    <div class="orbit-ring" aria-hidden="true"></div>
+                    <div class="avatar-blob">
+                        <img src="avatar.jpg" alt="Đào Gia Hân - Sinh viên Tâm lý học VNU-USSH">
+                    </div>
+                </div>
+            </div>
+            <div class="hero-text">
+                <span class="subtitle">Tâm lý học &bull; ĐH KHXH&amp;NV – ĐHQGHN</span>
+                <h1>Đào Gia Hân</h1>
+                <div class="meta-line">
+                    <span>MSV: 26032283</span>
+                    <span>VNU-USSH</span>
+                </div>
+                <p>
+                    Chào bạn, mình là Đào Gia Hân, sinh viên ngành Tâm lý học tại Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN. Mình thích tìm hiểu cách con người ghi nhớ, điều tiết cảm xúc và ứng xử trong đời sống hằng ngày.
+                </p>
+                <p>
+                    Ngoài giờ học, khoảng thời gian thư giãn của mình thường xoay quanh việc đọc truyện, chơi game để đổi gió và xem các chương trình về thế giới động vật. Trang web này gom lại 6 báo cáo thực hành của mình trong học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo.
+                </p>
+                <div class="hobbies">
+                    <span class="hobby-tag">Đọc truyện</span>
+                    <span class="hobby-tag">Chơi game</span>
+                    <span class="hobby-tag">Chương trình về động vật</span>
+                    <span class="hobby-tag">Tâm lý học &amp; AI</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER ĐỊNH HƯỚNG -->
+        <div class="achievement-banner fade-up">
+            <div class="achieve-text">
+                <h3>Định hướng tương lai</h3>
+                <p>Với ngành Tâm lý học, mình đặt mục tiêu học tốt để tốt nghiệp vững chuyên môn và tìm cơ hội thực tập ở nước ngoài, tiếp xúc với môi trường học thuật và làm việc đa văn hóa.</p>
+                <p>Song song đó, qua bộ môn này, mình muốn dùng thành thạo các kỹ năng máy tính cơ bản và ứng dụng công nghệ AI có chọn lọc để hỗ trợ việc học tập lẫn đời sống hằng ngày.</p>
+            </div>
+            <div class="achieve-badges">
+                <div class="badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>Mục tiêu<br>Thực tập nước ngoài</span>
+                </div>
+                <div class="badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span>Tin học &amp; AI<br>ứng dụng học tập</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOURNEY - LƯỚI SO LE 6 TUẦN -->
+        <section id="journey">
+            <div class="section-title fade-up">
+                <h2>Hành Trình Học Tập</h2>
+                <p>6 báo cáo thực hành học phần Công nghệ số &amp; AI</p>
+            </div>
+
+            <div class="project-grid">
+
+                <div class="project-card fade-up" role="button" tabindex="0" onclick="openModal('w1')" onkeydown="handleKey(event, 'w1')">
+                    <div class="proj-week">Tuần 1</div>
+                    <h3 class="proj-title">Quản lý tệp tin trên Windows</h3>
+                    <p class="proj-desc">Thực hành 12 bước File Explorer tại ổ New Volume (D:) với thư mục ThucHanh_DaoGiaHan: tạo tệp GhiChu.txt, đổi tên, sao chép, di chuyển, xóa và khôi phục từ Thùng rác.</p>
+                    <span class="proj-read">Xem chi tiết ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" role="button" tabindex="0" onclick="openModal('w2')" onkeydown="handleKey(event, 'w2')">
+                    <div class="proj-week">Tuần 2</div>
+                    <h3 class="proj-title">Xếp hạng 10 nguồn học thuật về AI</h3>
+                    <p class="proj-desc">Tìm kiếm trên 4 nhóm kênh thông tin và chấm điểm 10 tài liệu về GenAI trong giáo dục đại học theo 5 tiêu chí (thang 10 điểm) kèm danh mục tham khảo Harvard.</p>
+                    <span class="proj-read">Xem chi tiết ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" role="button" tabindex="0" onclick="openModal('w3')" onkeydown="handleKey(event, 'w3')">
+                    <div class="proj-week">Tuần 3</div>
+                    <h3 class="proj-title">Kỹ thuật Prompt ngành Tâm lý học</h3>
+                    <p class="proj-desc">Thử nghiệm 9 câu lệnh trên ChatGPT (thiếu ngủ &amp; trí nhớ làm việc, điện thế hoạt động nơ-ron, câu hỏi ôn tập trí nhớ) và đúc kết 5 nguyên tắc R-C-T-F-C.</p>
+                    <span class="proj-read">Xem chi tiết ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" role="button" tabindex="0" onclick="openModal('w4')" onkeydown="handleKey(event, 'w4')">
+                    <div class="proj-week">Tuần 4</div>
+                    <h3 class="proj-title">Điều phối dự án Nhóm 3 về giấc ngủ</h3>
+                    <p class="proj-desc">Làm nhóm trưởng điều phối dự án NREM–REM qua Trello, Google Docs (Chương 2), Google Drive (thư mục cá nhân) và Slack (#du-an-tam-ly-hoc-nhom3).</p>
+                    <span class="proj-read">Xem chi tiết ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" role="button" tabindex="0" onclick="openModal('w5')" onkeydown="handleKey(event, 'w5')">
+                    <div class="proj-week">Tuần 5</div>
+                    <h3 class="proj-title">Infographic “Hội chứng Kẻ mạo danh”</h3>
+                    <p class="proj-desc">Phối hợp ChatGPT/Gemini, DALL·E 3 và Canva AI xây dựng infographic truyền thông tâm lý học tông xanh cổ vịt – cam san hô cho sinh viên đại học.</p>
+                    <span class="proj-read">Xem chi tiết ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" role="button" tabindex="0" onclick="openModal('w6')" onkeydown="handleKey(event, 'w6')">
+                    <div class="proj-week">Tuần 6</div>
+                    <h3 class="proj-title">Sử dụng AI có trách nhiệm</h3>
+                    <p class="proj-desc">Phân tích 4 trụ cột chính sách AI (mô hình đèn giao thông, bảo mật dữ liệu thân chủ), dùng Google Gemini gợi ý dàn ý tiểu luận và xây dựng 6 nguyên tắc cá nhân.</p>
+                    <span class="proj-read">Xem chi tiết ⟶</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KHO LƯU TRỮ (LƯU Ý: TỆP TUẦN 5 CÓ DẤU CÁCH TRƯỚC .pdf) -->
+        <section id="library" class="library-section fade-up">
+            <div class="section-title">
+                <h2>Góc Lưu Trữ</h2>
+                <p>6 báo cáo thực hành định dạng PDF</p>
+            </div>
+
+            <div class="library-flex">
+                <a href="bài tập tuần 1.pdf" target="_blank" rel="noopener" class="file-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>bài tập tuần 1.pdf</span>
+                </a>
+                <a href="bài tập tuần 2.pdf" target="_blank" rel="noopener" class="file-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>bài tập tuần 2.pdf</span>
+                </a>
+                <a href="bài tập tuần 3.pdf" target="_blank" rel="noopener" class="file-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>bài tập tuần 3.pdf</span>
+                </a>
+                <a href="bài tập tuần 4.pdf" target="_blank" rel="noopener" class="file-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>bài tập tuần 4.pdf</span>
+                </a>
+                <a href="bài tập tuần 5 .pdf" target="_blank" rel="noopener" class="file-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>bài tập tuần 5 .pdf</span>
+                </a>
+                <a href="bài tập tuần 6.pdf" target="_blank" rel="noopener" class="file-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>bài tập tuần 6.pdf</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- LỜI KẾT -->
+        <section id="conclusion" class="conclusion fade-up">
+            <h3>Đôi lời khép lại</h3>
+            <p>Đi qua sáu tuần của học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo, mình thấy việc học trở nên chủ động và gọn gàng hơn rõ rệt: biết sắp xếp tệp trên máy tính, phân biệt nguồn bài báo phản biện với blog cá nhân, áp dụng khung R-C-T-F-C khi đặt câu lệnh và phối hợp nhóm qua Trello, Google Docs, Google Drive và Slack.</p>
+            <p>Với sinh viên Tâm lý học, bảo mật thông tin người tham gia khảo sát và kiểm chứng kiến thức từ giáo trình gốc là nguyên tắc rất quan trọng. Qua bài làm về Hội chứng Kẻ mạo danh và chu kỳ giấc ngủ NREM–REM, mình nhận ra AI hỗ trợ khá nhanh ở bước phác ý tưởng hay gợi cấu trúc, nhưng phần đọc hiểu sâu, đánh giá phản biện và trách nhiệm cuối cùng vẫn thuộc về chính mình.</p>
+            <p>Hồ sơ này lưu lại những bước chuẩn bị nền tảng để mình tiếp tục trau dồi chuyên môn, hướng tới mục tiêu tốt nghiệp vững vàng và sớm có cơ hội thực tập tại nước ngoài trong tương lai.</p>
+            <p class="sign-name">Đào Gia Hân</p>
+        </section>
+
+        <footer class="site-footer">
+            Đào Gia Hân &bull; MSV: 26032283 &bull; Tâm lý học &bull; Trường ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN
+        </footer>
+
+    </main>
+
+    <!-- MODAL CHI TIẾT -->
+    <div id="logModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <button class="close-btn" type="button" aria-label="Đóng" onclick="closeModal()">✕</button>
+            <p id="modal-subtitle" class="modal-sub"></p>
+            <h3 id="modal-title" class="modal-title"></h3>
+            <p class="modal-context"><span id="modal-context"></span></p>
+            <div id="modal-logs"></div>
+            <div class="modal-pdf-wrap">
+                <span class="modal-file-tag" id="modal-file-tag"></span>
+                <a id="modal-pdf-link" class="modal-pdf-btn" href="#" target="_blank" rel="noopener">Mở báo cáo PDF ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        navLinks.forEach(el => el.classList.remove('active'));
+                        this.classList.add('active');
+                        window.scrollTo({
+                            top: target.offsetTop - 92,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        const observedSections = document.querySelectorAll('main section[id]');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = '#' + entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === id);
+                    });
+                }
+            });
+        }, { rootMargin: '-30% 0px -56% 0px' });
+        observedSections.forEach(sec => navObserver.observe(sec));
+
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const appearObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        fadeElements.forEach(el => appearObserver.observe(el));
+
+        const logsData = {
+            w1: {
+                subtitle: 'GHI CHÉP TUẦN 1',
+                title: 'Quản lý tệp tin trên Windows',
+                context: 'Thực hành 12 bước File Explorer trên ổ New Volume (D:) (17/10/2026).',
+                pdf: 'bài tập tuần 1.pdf',
+                logs: [
+                    {
+                        type: 'Quá trình thực hiện',
+                        items: [
+                            'Mở File Explorer (PC này), chọn ổ New Volume (D:) và khởi tạo thư mục gốc ThucHanh_DaoGiaHan.',
+                            'Tạo GhiChu.txt (trong ảnh đang ở dạng DOC Document qua menu WPS Office), đổi tên thành GhiChuQuanTrong.txt rồi tạo thư mục con TaiLieu.',
+                            'Thực hiện sao chép (Copy & Paste) GhiChuQuanTrong.txt vào TaiLieu; tạo mục DiChuyen.txt và Cắt/Dán (Cut & Paste) sang TaiLieu.',
+                            'Xóa tạm GhiChuQuanTrong.txt vào Thùng rác, xóa vĩnh viễn DiChuyen.txt (Shift + Delete) và chọn Khôi phục để đưa tệp quay lại.'
+                        ]
+                    }
+                ]
+            },
+            w2: {
+                subtitle: 'GHI CHÉP TUẦN 2',
+                title: 'Tìm kiếm & xếp hạng nguồn học thuật về GenAI',
+                context: 'Chủ đề: Ứng dụng GenAI và LLM trong giáo dục đại học • Ngày nộp: 14/12/2026.',
+                pdf: 'bài tập tuần 2.pdf',
+                logs: [
+                    {
+                        type: 'Quá trình thực hiện',
+                        items: [
+                            'Tìm kiếm trên 4 nhóm kênh (Google Scholar, Semantic Scholar, VNU-LIC; tạp chí chuyên ngành; sách chuyên khảo & UNESCO; nguồn mở arXiv, EDUCAUSE, blog).',
+                            'Đánh giá 10 nguồn theo thang 10 điểm dựa trên 5 tiêu chí (Tác giả 2,0đ; Cơ quan XB 2,5đ; Phương pháp 2,5đ; Trích dẫn 1,5đ; Tính cập nhật 1,5đ).',
+                            'Tổng hợp nhóm độ tin cậy cao gồm Kasneci et al. (2023 – 9,8), Miao & Holmes (2023 – 9,5), Chan (2023 – 9,4), Rudolph et al. (2023 – 9,3), Cotton et al. (2024 – 9,2) và Holmes & Tuomi (2023 – 9,0); đối chiếu với blog cá nhân (4,5/10).'
+                        ]
+                    }
+                ]
+            },
+            w3: {
+                subtitle: 'GHI CHÉP TUẦN 3',
+                title: 'Kỹ thuật viết Prompt ngành Tâm lý học',
+                context: 'Công cụ: ChatGPT (15/12/2026) • 3 tác vụ × 3 cấp độ & khung 5 nguyên tắc R-C-T-F-C.',
+                pdf: 'bài tập tuần 3.pdf',
+                logs: [
+                    {
+                        type: 'Quá trình thực hiện',
+                        items: [
+                            'Tác vụ 1 (Tóm tắt tài liệu): nghiên cứu ảnh hưởng của thiếu ngủ ngắn hạn đến trí nhớ làm việc và điều tiết cảm xúc (Chain-of-Thought, dấu phân cách ###, bảng 2 cột).',
+                            'Tác vụ 2 (Giải thích khái niệm): cơ chế điện thế hoạt động (Action Potential), ion Na+/K+, ngưỡng -55 mV / -70 mV và liên hệ thuốc nhóm SSRI qua phép ẩn dụ trực quan.',
+                            'Tác vụ 3 (Tạo câu hỏi ôn tập): hệ thống trí nhớ và cơ chế quên theo thang tư duy Bloom kết hợp Few-Shot Example.',
+                            'Phân tích lý do prompt nâng cao đạt hiệu quả cao (9,5/10) và tổng hợp bộ 5 nguyên tắc R-C-T-F-C (Role, Context, Task, Format, Constraints).'
+                        ]
+                    }
+                ]
+            },
+            w4: {
+                subtitle: 'GHI CHÉP TUẦN 4',
+                title: 'Hợp tác trực tuyến – Nhóm 3 Tâm lý học',
+                context: 'Đề tài: Cơ chế sinh học của giấc ngủ (NREM–REM) • 08/12–15/12/2026 • Vai trò: Nhóm trưởng.',
+                pdf: 'bài tập tuần 4.pdf',
+                logs: [
+                    {
+                        type: 'Quá trình thực hiện',
+                        items: [
+                            'Thiết lập hệ sinh thái 4 công cụ: Trello (bảng Dự án Tâm lý học - Nhóm 3 gồm 4 cột kèm checklist), Google Docs (phụ trách đề cương và Chương 2 về sóng não EEG, NREM–REM), Google Drive (thư mục cá nhân 03_Phan_phu_trach_Dao_Gia_Han) và Slack (#du-an-tam-ly-hoc-nhom3).',
+                            'Phối hợp cùng Nguyễn Minh Anh, Trần Quốc Bảo và Lê Thu Hà; xử lý 3 thách thức gồm quên kéo thẻ Trello (check-in 5 phút lúc 20h00), ghi đè trên Docs (dùng chế độ Suggesting) và trễ phản hồi do lệch lịch học (giao tiếp bất đồng bộ rõ hạn).'
+                        ]
+                    }
+                ]
+            },
+            w5: {
+                subtitle: 'GHI CHÉP TUẦN 5',
+                title: 'Infographic chuyên đề Tâm lý học bằng AI',
+                context: 'Sản phẩm: “Hội chứng Kẻ mạo danh ở sinh viên” • Tông xanh cổ vịt – cam san hô (15/12/2026).',
+                pdf: 'bài tập tuần 5 .pdf',
+                logs: [
+                    {
+                        type: 'Quá trình thực hiện',
+                        items: [
+                            'Dùng ChatGPT (GPT-4o) & Google Gemini lập dàn ý, đối chiếu thuật ngữ tiếng Việt và cô đọng tiêu đề dưới 6 từ; dùng DALL·E 3 / Midjourney tạo minh họa ẩn dụ chiếc mặt nạ trước gương.',
+                            'Hoàn thiện trên Canva AI (tách nền, đồng bộ bảng màu Teal #0F766E & Coral #F26B5B) với 4 biểu hiện: Nghi ngờ bản thân, Gán thành công cho may mắn, Kỳ vọng phi thực tế và Nỗi lo sợ bị phơi bày.',
+                            'Rút ra sự dịch chuyển quy trình (khoảng 25% tạo nguyên liệu thô, 75% thẩm định và tinh chỉnh) cùng 3 nguyên tắc đạo đức (chính xác, minh bạch, bản quyền phong cách).'
+                        ]
+                    }
+                ]
+            },
+            w6: {
+                subtitle: 'GHI CHÉP TUẦN 6',
+                title: 'Sử dụng AI có trách nhiệm & đạo đức học thuật',
+                context: 'Tham chiếu VNU-USSH & Thông tư 49/2026/TT-BGDĐT • Công cụ: Google Gemini (21/12/2026).',
+                pdf: 'bài tập tuần 6.pdf',
+                logs: [
+                    {
+                        type: 'Quá trình thực hiện',
+                        items: [
+                            'Phân tích 4 trụ cột chính sách AI trong đại học (mô hình đèn giao thông Đỏ – Vàng – Xanh, khai báo minh bạch bắt buộc, trách nhiệm kiểm chứng & bản quyền, bảo mật dữ liệu thân chủ ngành Tâm lý học).',
+                            'Chạy 2 prompt trên Google Gemini gợi ý dàn ý 3 phần và sửa lỗi lặp từ cho tiểu luận cơ chế giấc ngủ NREM–REM; đính kèm tuyên bố khai báo theo tinh thần APA 7.',
+                            'Xây dựng bộ 6 nguyên tắc cá nhân kèm Infographic tóm tắt 5 nguyên tắc cốt lõi dành cho sinh viên đại học.'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const modal = document.getElementById('logModal');
+        function openModal(weekKey) {
+            const data = logsData[weekKey];
+            if (!data) return;
+            document.getElementById('modal-subtitle').textContent = data.subtitle;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-context').textContent = data.context;
+            document.getElementById('modal-file-tag').textContent = 'Tệp báo cáo: ' + data.pdf;
+            document.getElementById('modal-pdf-link').href = data.pdf;
+
+            const logsContainer = document.getElementById('modal-logs');
+            logsContainer.innerHTML = '';
+
+            data.logs.forEach(section => {
+                const secDiv = document.createElement('div');
+                secDiv.className = 'log-section';
+
+                const secTitle = document.createElement('h4');
+                secTitle.textContent = '✦ ' + section.type;
+                secDiv.appendChild(secTitle);
+
+                const ul = document.createElement('ul');
+                ul.className = 'log-list';
+                section.items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    ul.appendChild(li);
+                });
+
+                secDiv.appendChild(ul);
+                logsContainer.appendChild(secDiv);
+            });
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        function handleKey(event, weekKey) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openModal(weekKey);
+            }
+        }
+        window.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.style.display === 'block') closeModal(); });
+    </script>
+</body>
+</html>
